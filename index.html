@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang cá nhân sinh viên</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        #student-id {
+            display: none;
+        }
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #5764c9;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .language-toggle:hover {
+            background: #3949ab;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="language-toggle" onclick="toggleLanguage()">
+        <i class="fas fa-globe"></i> <span id="lang-text">English</span>
+    </button>
+
+    <div class="card">
+
+        <!-- ===== Cột trái ===== -->
+        <aside class="left-col">
+
+            <!-- Ảnh đại diện -->
+            <div id="avatar">
+                <img class="avatar" src="images/avatar.jpg" alt="Avatar">
+            </div>
+
+
+        </aside>
+
+        <!-- ===== Cột phải ===== -->
+        <main class="right-col">
+            <h1><span class="vi">BẢNG THÔNG TIN</span><span class="en">PERSONAL INFORMATION</span></h1>
+            <aside class="left-col">
+                <!-- Họ tên -->
+                <div id="full-name">
+                    <h2><span class="vi">Tên: </span><span class="en">Name: </span>Nguyễn Minh Hoàng</h2>
+                </div>
+                <!-- Mã sinh viên (ẩn - chỉ có trong mã nguồn) -->
+                <div id="student-id">23635051</div>
+                <!-- Email -->
+                <div id="email">
+                    <p class="email-info">
+                        <span class="vi">Email: </span><span class="en">Email: </span>23635051.hoang@student.iuh.edu.vn
+                    </p>
+                </div>
+                <div id="major">
+                    <h3><span class="vi">Ngành: </span><span class="en">Major: </span><span class="vi">Khoa học dữ liệu</span><span class="en">Data Science</span></h3>
+                </div>
+                <div id="school">
+                    <h3><span class="vi">Trường: </span><span class="en">School: </span><span class="vi">Đại học Công nghiệp Thành phố HCM</span><span class="en">Industrial University of Ho Chi Minh City</span></h3>
+                </div>
+
+                <!-- Liên kết mạng xã hội -->
+                <div class="social">
+                    <div id="github-link">
+                        <a href="https://github.com/Hoang200805-iuh" target="_blank">
+                            <i class="fa-brands fa-github"></i> <span class="vi">Github</span><span class="en">Github</span>
+                        </a>
+                    </div>
+
+                    <div id="linkedin-link">
+                        <a href="https://www.linkedin.com/in/nguy%E1%BB%85n-minh-ho%C3%A0ng-6a40bb265/" target="_blank">
+                            <i class="fa-brands fa-linkedin"></i> <span class="vi">LinkedIn</span><span class="en">LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- Sở thích -->
+            <div class="info-block">
+                <h2><span class="vi">Sở thích</span><span class="en">Hobbies</span></h2>
+                <div id="hobbies">
+                    <ul class="info-list">
+                        <li><span class="vi">- Lập trình</span><span class="en">- Programming</span></li>
+                        <li><span class="vi">- Chơi game liên quân</span><span class="en">- Playing Arena of Valor</span></li>
+                        <li><span class="vi">- Đọc sách công nghệ</span><span class="en">- Reading tech books</span></li>
+                        <li><span class="vi">- Nghe nhạc</span><span class="en">- Listening to music</span></li>
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        let currentLang = 'vi';
+        
+        function toggleLanguage() {
+            const viElements = document.querySelectorAll('.vi');
+            const enElements = document.querySelectorAll('.en');
+            const langText = document.getElementById('lang-text');
+            const html = document.documentElement;
+            
+            if (currentLang === 'vi') {
+                viElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => el.style.display = 'inline');
+                langText.textContent = 'Tiếng Việt';
+                html.setAttribute('lang', 'en');
+                document.title = 'Student Personal Page';
+                currentLang = 'en';
+            } else {
+                viElements.forEach(el => el.style.display = 'inline');
+                enElements.forEach(el => el.style.display = 'none');
+                langText.textContent = 'English';
+                html.setAttribute('lang', 'vi');
+                document.title = 'Trang cá nhân sinh viên';
+                currentLang = 'vi';
+            }
+        }
+        
+        // Initialize with Vietnamese visible
+        document.addEventListener('DOMContentLoaded', function() {
+            const viElements = document.querySelectorAll('.vi');
+            const enElements = document.querySelectorAll('.en');
+            viElements.forEach(el => el.style.display = 'inline');
+            enElements.forEach(el => el.style.display = 'none');
+        });
+    </script>
+
+</body>
+
+</html>
