@@ -4,6 +4,9 @@
 
 Đây là bài kiểm tra thực hành HTML & CSS - Trang cá nhân sinh viên. Dự án xây dựng một trang web cá nhân bằng HTML và CSS thuần, đáp ứng đầy đủ yêu cầu của đề bài.
 
+<img class="avatar" src="profile.jpg" alt="Avatar">
+
+
 ## 👤 Thông tin sinh viên
 
 - **Họ và tên:** Nguyễn Minh Hoàng
